@@ -16,7 +16,7 @@ async function disconnectMongo() {
 
 async function connectMongo(jobName, jobFunction) {
   console.log('Starting job: ', jobName);
-  return await mongoose.connect(mongoUrl, { useNewUrlParser: true, useUnifiedTopology: true }).catch(err => {
+  return await mongoose.connect(mongoUrl).catch(err => {
     console.log('Connection Failed: ', {mongoUrl, err})
   }).then(async () => {
     console.log('Connected to: ', mongoUrl);
